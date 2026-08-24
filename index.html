@@ -1,0 +1,1602 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="FEFAE0" />
+
+    <title>Skin1004-Website</title>
+
+    <!-- 1. Google Fonts -->
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cream: "#FEFAE0" /* Light cream / background & card highlights */,
+              blush:
+                "#B3B49A" /* Sage green / subtle section backgrounds & soft pills */,
+              rose: "#A19379" /* Warm taupe / secondary borders and subtle accents */,
+              terracotta:
+                "#676F53" /* Olive green / buttons, icons & active state accents */,
+              charcoal:
+                "#736046" /* Deep forest green / text, primary headers & dark sections */,
+              stone: "#736046" /* Warm earth brown / secondary body text */,
+              deepEarth: "#381D03" /* Darkest rich brown */,
+              aba: "#005E7E",
+              telegram: "#2AABEE",
+            },
+            fontFamily: {
+              serif: ["Playfair Display", "serif"],
+              sans: ["DM Sans", "sans-serif"],
+            },
+            boxShadow: {
+              luxury: "0 20px 60px rgba(28, 41, 13, 0.10)",
+              soft: "0 10px 35px rgba(28, 41, 13, 0.06)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+  </head>
+
+  <body>
+    <!--Banner-->
+    <div id="popup-overlay" class="popup-overlay hidden">
+      <div class="popup-modal">
+        <!-- Close Button -->
+        <button id="popup-close-x" class="close-x" aria-label="Close modal">
+          &times;
+        </button>
+
+        <!-- Left Side: Image / Promo Highlights -->
+        <div class="popup-left">
+          <div class="left-header">
+            <h2>WELCOME TO<br /><span>Skin1004</span></h2>
+          </div>
+          <div class="promo-card">
+            <div class="promo-item">
+              <small>EXTRA</small>
+              <strong>20% OFF</strong>
+              <span>COUPON</span>
+            </div>
+            <hr />
+            <div class="promo-item">
+              <strong>FREE SHIPPING</strong>
+              <span>over $60</span>
+            </div>
+            <hr />
+            <div class="promo-item">
+              <small>Up to</small>
+              <strong>6 FREE GIFTS</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Form Content -->
+        <div class="popup-right">
+          <div class="brand-subhead">YOUR BRAND</div>
+          <h3 class="popup-title">EXTRA 20% OFF!</h3>
+          <p class="popup-desc">
+            New here?<br />
+            Enjoy <strong>up to 50% OFF</strong> sitewide,<br />
+            plus an <strong>extra 20% OFF</strong> your first purchase!
+          </p>
+
+          <form id="popup-form">
+            <input
+              type="email"
+              placeholder="Email"
+              required
+              class="email-input"
+            />
+            <button type="submit" class="submit-btn">
+              UNLOCK EXTRA 20% OFF
+            </button>
+          </form>
+
+          <button id="popup-decline" class="decline-btn">
+            DECLINE EXTRA 20% OFF
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="app">
+      <!-- PROMO BAR -->
+      <div
+        id="promoBar"
+        class="bg-charcoal text-white text-[11px] sm:text-xs tracking-wide text-center py-2.5 px-4 editable"
+        data-content-key="promo"
+        contenteditable="false"
+      >
+        Free Delivery on orders over $30 &nbsp;|&nbsp; 10% OFF first order
+        &nbsp;|&nbsp; PromoCode: HELLO10
+      </div>
+
+      <!-- NAVBAR -->
+      <header
+        class="sticky top-0 z-40 border-b border-stone-200/70 glass bg-cream/90 backdrop-blur-md"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="h-[76px] flex items-center justify-between gap-4">
+            <!-- Left: Hamburger Menu (Mobile) & Brand Logo -->
+            <div class="flex items-center gap-3 shrink-0">
+              <button
+                onclick="toggleMobileMenu()"
+                class="lg:hidden w-10 h-10 rounded-full hover:bg-stone-100 flex items-center justify-center transition"
+                aria-label="Toggle Menu"
+              >
+                <i data-lucide="menu" class="w-5"></i>
+              </button>
+
+              <a href="#home" class="shrink-0 text-left">
+                <div class="leading-none">
+                  <div
+                    id="brandName"
+                    class="font-serif text-lg sm:text-2xl font-medium tracking-wide text-charcoal"
+                  >
+                    Skin1004
+                  </div>
+                  <div
+                    id="brandTagline"
+                    class="text-[8px] sm:text-[9px] uppercase tracking-[.25em] text-stone mt-1"
+                  >
+                    COSMETICS · SKINCARE
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <!-- Center: Navigation Links -->
+            <nav
+              class="hidden lg:flex items-center gap-7 text-sm font-medium text-stone-700"
+            >
+              <a href="#home" class="hover:text-terracotta transition">Home</a>
+              <a href="#shop" class="hover:text-terracotta transition">Shop</a>
+              <a href="#concerns" class="hover:text-terracotta transition"
+                >Skincare</a
+              >
+              <a href="#bestsellers" class="hover:text-terracotta transition"
+                >Best Sellers</a
+              >
+              <a href="#about" class="hover:text-terracotta transition"
+                >About Us</a
+              >
+              <a href="#contact" class="hover:text-terracotta transition"
+                >Contact</a
+              >
+            </nav>
+
+            <!-- Right: Action Icons -->
+            <div class="flex items-center gap-1 sm:gap-2">
+              <button
+                onclick="openSearch()"
+                class="w-10 h-10 rounded-full hover:bg-stone-100 flex items-center justify-center transition"
+                aria-label="Search"
+              >
+                <i data-lucide="search" class="w-[18px]"></i>
+              </button>
+              <button
+                type="button"
+                onclick="openAuthModal()"
+                class="w-10 h-10 rounded-full hover:bg-stone-100 flex items-center justify-center transition"
+                aria-label="Account"
+              >
+                <i data-lucide="user" class="w-[18px]"></i>
+              </button>
+              <button
+                onclick="toggleWishlist()"
+                class="hidden sm:flex w-10 h-10 rounded-full hover:bg-stone-100 items-center justify-center relative transition"
+                aria-label="Wishlist"
+              >
+                <i data-lucide="heart" class="w-[18px]"></i>
+                <span
+                  id="wishlistCount"
+                  class="hidden absolute -top-0.5 -right-0.5 bg-terracotta text-white text-[9px] rounded-full min-w-[17px] h-[17px] items-center justify-center"
+                  >0</span
+                >
+              </button>
+              <button
+                onclick="openCart()"
+                class="w-10 h-10 rounded-full hover:bg-stone-100 flex items-center justify-center relative transition"
+                aria-label="Shopping bag"
+              >
+                <i data-lucide="shopping-bag" class="w-[18px]"></i>
+                <span
+                  id="cartCount"
+                  class="hidden absolute -top-0.5 -right-0.5 bg-charcoal text-white text-[9px] rounded-full min-w-[17px] h-[17px] items-center justify-center"
+                  >0</span
+                >
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div
+          id="mobileMenu"
+          class="hidden lg:hidden absolute top-[76px] left-0 w-full bg-white border-b border-stone-200 shadow-xl z-50"
+        >
+          <nav
+            class="px-6 py-6 flex flex-col gap-5 text-sm font-medium text-stone-700"
+          >
+            <a href="#home" onclick="toggleMobileMenu()">Home</a>
+            <a href="#shop" onclick="toggleMobileMenu()">Shop</a>
+            <a href="#concerns" onclick="toggleMobileMenu()">Skincare</a>
+            <a href="#bestsellers" onclick="toggleMobileMenu()">Best Sellers</a>
+            <a href="#about" onclick="toggleMobileMenu()">About Us</a>
+            <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
+          </nav>
+        </div>
+      </header>
+      <main>
+        <!-- MAIN -->
+        <!-- HERO SLIDER SECTION -->
+        <section id="home" class="relative w-full overflow-hidden bg-charcoal">
+          <!-- Slides Wrapper -->
+          <div
+            id="heroSlider"
+            class="relative w-full h-[480px] sm:h-[560px] lg:h-[640px]"
+          >
+            <!-- Slide 1 (Brown/Gold Theme) -->
+            <div
+              class="slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-100 flex items-center"
+            >
+              <!-- Background Image -->
+              <img
+                src="https://glowstation.com/wp-content/uploads/Skin1004-category-banner.jpg"
+                alt="Centella Teca Collection"
+                class="absolute inset-0 w-full h-full object-cover object-center"
+              />
+              <!-- Dark Gradient Overlay -->
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"
+              ></div>
+            </div>
+
+            <!-- Slide 2 (Blue Theme) -->
+            <div
+              class="slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 flex items-center"
+            >
+              <!-- Background Image -->
+              <img
+                src="https://cdn.sanity.io/images/hpbe91av/production/0b22719e25d7294b816e10fd4edd38b3f7bcc773-1920x963.png"
+                alt="Hyalu-Cica Collection"
+                class="absolute inset-0 w-full h-full object-cover object-center"
+              />
+              <!-- Dark Gradient Overlay -->
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"
+              ></div>
+            </div>
+            <!-- Slide 3 (Blue Theme) -->
+            <div
+              class="slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 flex items-center"
+            >
+              <!-- Background Image -->
+              <img
+                src="https://axiastation.ca/cdn/shop/files/1998_2a7e49e9-800f-4316-8373-11481323f439.webp?v=1762536496&width=1000"
+                alt="Hyalu-Cica Collection"
+                class="absolute inset-0 w-full h-full object-cover object-center"
+              />
+              <!-- Dark Gradient Overlay -->
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"
+              ></div>
+            </div>
+            <!-- Slide 4 (Blue Theme) -->
+            <div
+              class="slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 flex items-center"
+            >
+              <!-- Background Image -->
+              <img
+                src="https://static.sole.ro/cs-photos/brands/normal/skin1004_1689324533.jpg"
+                alt="Hyalu-Cica Collection"
+                class="absolute inset-0 w-full h-full object-cover object-center"
+              />
+              <!-- Dark Gradient Overlay -->
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"
+              ></div>
+            </div>
+            <!-- Slide 5 (Blue Theme) -->
+            <div
+              class="slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0 flex items-center"
+            >
+              <!-- Background Image -->
+              <img
+                src="https://www.skin1004.com/cdn/shop/files/main_pc_84f9c22c-d4c0-44d3-ba60-d15c827787db.png?v=1772106466/www.skin1004.com/cdn/shop/files/main_pc_84f9c22c-d4c0-44d3-ba60-d15c827787db.png?v=1772106466"
+                alt="Hyalu-Cica Collection"
+                class="absolute inset-0 w-full h-full object-cover object-center"
+              />
+              <!-- Dark Gradient Overlay -->
+              <div
+                class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Left / Right Navigation Arrows -->
+          <button
+            onclick="prevSlide()"
+            class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md hover:bg-white/40 text-white flex items-center justify-center transition z-20"
+            aria-label="Previous Slide"
+          >
+            <i data-lucide="chevron-left" class="w-5"></i>
+          </button>
+          <button
+            onclick="nextSlide()"
+            class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/20 backdrop-blur-md hover:bg-white/40 text-white flex items-center justify-center transition z-20"
+            aria-label="Next Slide"
+          >
+            <i data-lucide="chevron-right" class="w-5"></i>
+          </button>
+
+          <!-- Slide Indicators (Dots) -->
+          <div
+            class="absolute bottom-5 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20"
+          >
+            <button
+              onclick="goToSlide(0)"
+              class="slider-dot w-8 h-1.5 rounded-full bg-white transition-all"
+            ></button>
+            <button
+              onclick="goToSlide(1)"
+              class="slider-dot w-2 h-1.5 rounded-full bg-white/40 transition-all"
+            ></button>
+          </div>
+        </section>
+
+        <!-- TRUST BADGES -->
+        <section class="bg-white border-y border-stone-200/70">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-full bg-blush flex items-center justify-center shrink-0"
+                >
+                  <i data-lucide="stethoscope" class="w-4 text-terracotta"></i>
+                </div>
+                <div>
+                  <div class="font-medium text-sm">Dermatologist Tested</div>
+                  <div class="text-xs text-stone-500">Skin-first formulas</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-full bg-blush flex items-center justify-center shrink-0"
+                >
+                  <i data-lucide="leaf" class="w-4 text-terracotta"></i>
+                </div>
+                <div>
+                  <div class="font-medium text-sm">Clean & Cruelty-Free</div>
+                  <div class="text-xs text-stone-500">Consciously created</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-full bg-blush flex items-center justify-center shrink-0"
+                >
+                  <i data-lucide="truck" class="w-4 text-terracotta"></i>
+                </div>
+                <div>
+                  <div class="font-medium text-sm">Fast Delivery</div>
+                  <div class="text-xs text-stone-500">Nationwide shipping</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-full bg-blush flex items-center justify-center shrink-0"
+                >
+                  <i
+                    data-lucide="messages-square"
+                    class="w-4 text-terracotta"
+                  ></i>
+                </div>
+                <div>
+                  <div class="font-medium text-sm">Direct Consultation</div>
+                  <div class="text-xs text-stone-500">
+                    Here when you need us
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKIN CONCERNS -->
+
+        <div class="flex flex-wrap gap-3 mt-8">
+          <a
+            href="#bestsellers"
+            class="px-6 py-3.5 rounded-full bg-charcoal text-white text-sm font-medium hover:bg-terracotta transition shadow-soft"
+          >
+            Explore Skincare
+          </a>
+
+          <button
+            onclick="openQuiz()"
+            class="px-6 py-3.5 rounded-full bg-white border border-stone-300 text-sm font-medium hover:border-terracotta hover:text-terracotta transition"
+          >
+            Take Skin Quiz
+          </button>
+        </div>
+        <section id="concerns" class="py-16 sm:py-20 lg:py-24">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+              class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-9"
+            >
+              <div>
+                <div
+                  class="text-xs uppercase tracking-[.22em] text-terracotta mb-3"
+                >
+                  Shop by concern
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl">
+                  Your skin has a story.
+                </h2>
+              </div>
+              <p class="text-sm text-stone-500 max-w-sm">
+                Curated essentials designed around the needs your skin
+                experiences every day.
+              </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <button
+                onclick="filterProducts('Acne')"
+                class="group text-left relative overflow-hidden rounded-3xl bg-white min-h-[270px] border border-stone-200"
+              >
+                <img
+                  class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-700"
+                  src="https://img.freepik.com/premium-photo/acne-skin-condition-facial-blemishes-pimples-medical-illustration-skincare-treatment-dermatolog_1253715-2243.jpg?w=2000"
+                  alt=""
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent"
+                ></div>
+                <div
+                  class="relative h-full min-h-[270px] p-5 flex flex-col justify-end text-white"
+                >
+                  <div class="text-xs uppercase tracking-widest opacity-80">
+                    01
+                  </div>
+                  <h3 class="text-2xl mt-1">Acne & Blemish Care</h3>
+                  <span class="text-xs mt-2 opacity-80"
+                    >Explore collection →</span
+                  >
+                </div>
+              </button>
+
+              <button
+                onclick="filterProducts('Hydration')"
+                class="group text-left relative overflow-hidden rounded-3xl bg-white min-h-[270px] border border-stone-200"
+              >
+                <img
+                  class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-700"
+                  src="https://n.nordstrommedia.com/id/sr3/3cce8f5f-2fce-4884-b9a7-798844879dd6.jpeg?crop=pad&w=780&h=1196"
+                  alt=""
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent"
+                ></div>
+                <div
+                  class="relative h-full min-h-[270px] p-5 flex flex-col justify-end text-white"
+                >
+                  <div class="text-xs uppercase tracking-widest opacity-80">
+                    02
+                  </div>
+                  <h3 class="text-2xl mt-1">Deep Hydration</h3>
+                  <span class="text-xs mt-2 opacity-80"
+                    >Explore collection →</span
+                  >
+                </div>
+              </button>
+
+              <button
+                onclick="filterProducts('Brightening')"
+                class="group text-left relative overflow-hidden rounded-3xl bg-white min-h-[270px] border border-stone-200"
+              >
+                <img
+                  class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-700"
+                  src="https://www.clinique.co.nz/media/export/cms/products/1200x1500/cl_prod_79628_1200x1500_2.png"
+                  alt=""
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent"
+                ></div>
+                <div
+                  class="relative h-full min-h-[270px] p-5 flex flex-col justify-end text-white"
+                >
+                  <div class="text-xs uppercase tracking-widest opacity-80">
+                    03
+                  </div>
+                  <h3 class="text-2xl mt-1">Glow & Brightening</h3>
+                  <span class="text-xs mt-2 opacity-80"
+                    >Explore collection →</span
+                  >
+                </div>
+              </button>
+
+              <button
+                onclick="filterProducts('Anti-Aging')"
+                class="group text-left relative overflow-hidden rounded-3xl bg-white min-h-[270px] border border-stone-200"
+              >
+                <img
+                  class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-700"
+                  src="https://shinemd.com/wp-content/uploads/2023/01/sculptra-before-after.png"
+                  alt=""
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent"
+                ></div>
+                <div
+                  class="relative h-full min-h-[270px] p-5 flex flex-col justify-end text-white"
+                >
+                  <div class="text-xs uppercase tracking-widest opacity-80">
+                    04
+                  </div>
+                  <h3 class="text-2xl mt-1">Anti-Aging Repair</h3>
+                  <span class="text-xs mt-2 opacity-80"
+                    >Explore collection →</span
+                  >
+                </div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section id="shop" class="bg-white py-16 sm:py-20">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+              class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-9"
+            >
+              <div>
+                <div
+                  class="text-xs uppercase tracking-[.22em] text-terracotta mb-3"
+                >
+                  Curated essentials
+                </div>
+                <h2 id="bestsellers" class="text-3xl sm:text-4xl lg:text-5xl">
+                  Best sellers
+                </h2>
+              </div>
+
+              <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
+                <button
+                  onclick="filterProducts('All')"
+                  class="filter-btn active-filter px-4 py-2 rounded-full bg-charcoal text-white text-xs whitespace-nowrap"
+                >
+                  All
+                </button>
+                <button
+                  onclick="filterProducts('Cleanser')"
+                  class="filter-btn px-4 py-2 rounded-full bg-stone-100 text-stone-600 text-xs whitespace-nowrap"
+                >
+                  Cleansers
+                </button>
+                <button
+                  onclick="filterProducts('Serum')"
+                  class="filter-btn px-4 py-2 rounded-full bg-stone-100 text-stone-600 text-xs whitespace-nowrap"
+                >
+                  Serums
+                </button>
+                <button
+                  onclick="filterProducts('Moisturizer')"
+                  class="filter-btn px-4 py-2 rounded-full bg-stone-100 text-stone-600 text-xs whitespace-nowrap"
+                >
+                  Moisturizers
+                </button>
+              </div>
+            </div>
+
+            <div
+              id="productGrid"
+              class="grid grid-cols-2 lg:grid-cols-4 gap-x-3 sm:gap-x-5 gap-y-9"
+            ></div>
+
+            <div class="text-center mt-10">
+              <button
+                onclick="filterProducts('All')"
+                class="border-b border-charcoal pb-1 text-sm hover:text-terracotta hover:border-terracotta transition"
+              >
+                View all products
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROUTINE -->
+        <section class="py-16 sm:py-20 lg:py-24">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div
+              class="grid lg:grid-cols-[.85fr_1.15fr] gap-8 lg:gap-16 items-center"
+            >
+              <div>
+                <div
+                  class="text-xs uppercase tracking-[.22em] text-terracotta mb-3"
+                >
+                  Your daily ritual
+                </div>
+
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl">
+                  Small rituals,
+                  <br />
+                  <span class="italic">beautiful</span> results.
+                </h2>
+
+                <p class="mt-5 text-stone-600 leading-7 max-w-md">
+                  A simple routine can transform how your skin feels. Discover
+                  our recommended morning and evening rituals.
+                </p>
+
+                <div
+                  class="flex mt-7 p-1 rounded-full bg-white border border-stone-200 w-fit"
+                >
+                  <button
+                    id="morningTab"
+                    onclick="setRoutine('morning')"
+                    class="px-5 py-2.5 rounded-full text-xs bg-charcoal text-white"
+                  >
+                    Morning Glow
+                  </button>
+
+                  <button
+                    id="nightTab"
+                    onclick="setRoutine('night')"
+                    class="px-5 py-2.5 rounded-full text-xs text-stone-500"
+                  >
+                    Night Repair
+                  </button>
+                </div>
+              </div>
+
+              <div
+                class="bg-white rounded-[30px] p-5 sm:p-7 border border-stone-200 shadow-soft"
+              >
+                <div id="routineContent"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABOUT US -->
+        <section
+          id="about"
+          class="py-16 sm:py-20 bg-white border-t border-stone-200/70"
+        >
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-10 items-center">
+              <div>
+                <div
+                  class="text-xs uppercase tracking-[.22em] text-terracotta mb-3"
+                >
+                  Our Story
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-serif">
+                  Pure, Thoughtful Skincare for Every Routine.
+                </h2>
+                <p
+                  class="mt-5 text-stone-600 leading-relaxed text-sm sm:text-base"
+                >
+                  At Skin1004, we believe beauty should feel effortless and kind
+                  to your skin. Every single formula is crafted using clean,
+                  skin-loving botanicals without harsh chemicals, designed to
+                  nourish your natural radiance every day.
+                </p>
+                <div class="grid grid-cols-2 gap-4 mt-8">
+                  <div class="p-4 rounded-2xl bg-cream">
+                    <div class="text-2xl font-serif font-bold text-terracotta">
+                      100%
+                    </div>
+                    <div class="text-xs text-stone-500 mt-1">
+                      Clean & Cruelty-Free
+                    </div>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-cream">
+                    <div class="text-2xl font-serif font-bold text-terracotta">
+                      10k+
+                    </div>
+                    <div class="text-xs text-stone-500 mt-1">
+                      Happy Customers
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="rounded-3xl overflow-hidden aspect-[4/3] bg-cream shadow-soft"
+              >
+                <img
+                  src="https://th.bing.com/th/id/R.0f81307d9dcc62fdebea1b33fafc9243?rik=1dcqaGeY6vsbvg&riu=http%3a%2f%2fnaiss.ro%2fcdn%2fshop%2fcollections%2fskin1004_1689324533.jpg%3fv%3d1762786094&ehk=moyBRstx4ZQFePJ9jRWIno3EU03%2boarALFGpbnHNSKE%3d&risl=&pid=ImgRaw&r=0"
+                  alt="About Glow & Co"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- REVIEWS -->
+        <section class="bg-blush py-16 sm:py-20">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-10">
+              <div
+                class="text-xs uppercase tracking-[.22em] text-terracotta mb-3"
+              >
+                Real skin stories
+              </div>
+              <h2 class="text-3xl sm:text-4xl">Loved by our glow community.</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-5">
+              <div class="bg-white rounded-3xl p-6">
+                <div class="flex gap-1 text-terracotta mb-4">★★★★★</div>
+                <p class="text-sm leading-7 text-stone-600">
+                  “The serum has completely changed my morning routine. My skin
+                  looks brighter and feels incredibly soft.”
+                </p>
+                <div class="mt-5 text-xs font-semibold">SOPHEA M.</div>
+                <div class="text-xs text-stone-400 mt-1">Verified customer</div>
+              </div>
+
+              <div class="bg-white rounded-3xl p-6">
+                <div class="flex gap-1 text-terracotta mb-4">★★★★★</div>
+                <p class="text-sm leading-7 text-stone-600">
+                  “Beautiful packaging, beautiful products, and fast delivery.
+                  The hydration cream is now a staple.”
+                </p>
+                <div class="mt-5 text-xs font-semibold">LINDA K.</div>
+                <div class="text-xs text-stone-400 mt-1">Verified customer</div>
+              </div>
+
+              <div class="bg-white rounded-3xl p-6">
+                <div class="flex gap-1 text-terracotta mb-4">★★★★★</div>
+                <p class="text-sm leading-7 text-stone-600">
+                  “I love that the routine feels luxurious without being
+                  complicated. My skin feels calmer every day.”
+                </p>
+                <div class="mt-5 text-xs font-semibold">MALISSA R.</div>
+                <div class="text-xs text-stone-400 mt-1">Verified customer</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SOCIAL GRID -->
+        <section class="py-16 sm:py-20">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-end justify-between mb-7">
+              <div>
+                <div
+                  class="text-xs uppercase tracking-[.22em] text-terracotta mb-3"
+                >
+                  @Skin1004
+                </div>
+                <h2 class="text-3xl sm:text-4xl">A little glow, every day.</h2>
+              </div>
+
+              <a
+                href="https://www.instagram.com/2lipp_nou?igsi=MXV6bzVubzNvNmNndA=="
+                target="_blank"
+                class="hidden sm:block text-sm border-b border-charcoal pb-1"
+              >
+                Follow us
+              </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+              <img
+                class="aspect-square object-cover rounded-2xl"
+                src="https://tse2.mm.bing.net/th/id/OIP.lsgieZooqI3y4cmB5MGcrwHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+                alt=""
+              />
+              <img
+                class="aspect-square object-cover rounded-2xl"
+                src="https://i.pinimg.com/736x/ee/49/dd/ee49dd172287cdf452ec66b669d0ce60.jpg"
+                alt=""
+              />
+              <img
+                class="aspect-square object-cover rounded-2xl"
+                src="https://tse4.mm.bing.net/th/id/OIP.RyuTZsgzsEMPH_YmAelW4QHaK-?r=0&pid=ImgDet&w=474&h=702&rs=1&o=7&rm=3"
+                alt=""
+              />
+              <img
+                class="aspect-square object-cover rounded-2xl"
+                src="https://th.bing.com/th/id/R.886149ee2d0352a4c2760703228c68dd?rik=mltfCT4OEqhzgA&riu=http%3a%2f%2fkbeautyworld.com%2fcdn%2fshop%2ffiles%2fSkin1004-Madagascar-Centella-Poremizing-Skin-Care-Set-K-Beauty-World.webp%3fv%3d1742565590%26width%3d2048&ehk=rxxkTy24Dr%2bTIPNOUu2f7qClxypeUs0S5RsE0N3Rd8Q%3d&risl=&pid=ImgRaw&r=0"
+                alt=""
+              />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- FOOTER -->
+      <footer id="contact" class="bg-charcoal text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+            <div class="lg:col-span-2">
+              <div class="editable font-serif text-3xl">
+                <!--data-content-key="footerBrand"-->
+
+                Skin1004
+              </div>
+              <p
+                class="editable text-sm text-stone-400 leading-7 mt-4 max-w-md"
+                data-content-key="footerStory"
+              >
+                Modern skincare for simple rituals, healthy-looking skin, and
+                the quiet luxury of taking care of yourself.
+              </p>
+              <div class="flex gap-3 mt-6">
+                <!-- Facebook -->
+                <a
+                  href="https://www.facebook.com/share/1ZjRqJ9SoG/"
+                  target="_blank"
+                  class="w-10 h-10 rounded-full border border-stone-700 flex items-center justify-center hover:bg-white hover:text-charcoal transition text-white"
+                  aria-label="Facebook"
+                >
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path
+                      d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.667 5H18V0h-3.808C10.592 0 9 1.592 9 4.615V8z"
+                    />
+                  </svg>
+                </a>
+
+                <!-- Instagram -->
+                <a
+                  href="https://www.instagram.com/2lipp_nou?igsi=MXV6bzVubzNVNw=="
+                  target="_blank"
+                  class="w-10 h-10 rounded-full border border-stone-700 flex items-center justify-center hover:bg-white hover:text-charcoal transition text-white"
+                  aria-label="Instagram"
+                >
+                  <svg
+                    class="w-4 h-4 fill-none stroke-current stroke-2"
+                    viewBox="0 0 24 24"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect
+                      x="2"
+                      y="2"
+                      width="20"
+                      height="20"
+                      rx="5"
+                      ry="5"
+                    ></rect>
+                    <path
+                      d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                    ></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </a>
+
+                <!-- Telegram -->
+                <a
+                  href="https://t.me/ur2lipp_nou/"
+                  target="_blank"
+                  class="w-10 h-10 rounded-full border border-stone-700 flex items-center justify-center hover:bg-telegram hover:border-telegram transition text-white"
+                  aria-label="Telegram"
+                >
+                  <i data-lucide="send" class="w-4"></i>
+                </a>
+
+                <!-- TikTok-->
+                <a
+                  href="https://www.tiktok.com/@fujii8641?_r=1&_t=ZS-997xi3pCJ7d"
+                  target="_blank"
+                  class="w-10 h-10 rounded-full border border-stone-700 flex items-center justify-center hover:bg-white hover:text-charcoal transition text-white"
+                  aria-label="TikTok"
+                >
+                  <i data-lucide="music-2" class="w-4"></i>
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <div
+                class="text-xs uppercase tracking-[.2em] text-stone-500 mb-5"
+              >
+                Shop
+              </div>
+              <div class="grid gap-3 text-sm text-stone-300">
+                <a href="#shop" class="hover:text-white">All Products</a>
+                <a href="#bestsellers" class="hover:text-white">Best Sellers</a>
+                <a href="#concerns" class="hover:text-white">Skincare</a>
+                <a href="#home" class="hover:text-white">New Arrivals</a>
+              </div>
+            </div>
+
+            <div>
+              <div
+                class="text-xs uppercase tracking-[.2em] text-stone-500 mb-5"
+              >
+                Contact
+              </div>
+              <div class="grid gap-3 text-sm text-stone-300">
+                <div>Derm Mean-Takhmao-Kandal-Cambodia</div>
+                <div>loymanou9@gmail.com</div>
+                <div>Telegram: @ur2lipp_nou</div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="border-t border-stone-800 mt-12 pt-6 flex flex-col sm:flex-row justify-between gap-4 text-xs text-stone-500"
+          >
+            <div>© 2026 Skin1004. All rights reserved.</div>
+            <div class="flex gap-4">
+              <span>Secure Checkout</span>
+              <span>ABA PayWay</span>
+              <span>Telegram Orders</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <!-- CART OVERLAY -->
+      <div
+        id="cartOverlay"
+        class="fixed inset-0 bg-black/30 z-50 hidden"
+        onclick="closeCart()"
+      ></div>
+
+      <aside
+        id="cartDrawer"
+        class="drawer closed fixed top-0 right-0 bottom-0 z-[60] w-full max-w-md bg-white shadow-2xl flex flex-col"
+      >
+        <div
+          class="flex items-center justify-between p-5 border-b border-stone-200"
+        >
+          <div>
+            <h2 class="text-2xl">Your bag</h2>
+            <div id="cartSubtitle" class="text-xs text-stone-500 mt-1">
+              0 items
+            </div>
+          </div>
+
+          <button
+            onclick="closeCart()"
+            class="w-10 h-10 rounded-full hover:bg-stone-100 flex items-center justify-center"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <div id="cartItems" class="flex-1 overflow-y-auto p-5"></div>
+
+        <div class="border-t border-stone-200 p-5">
+          <div class="flex justify-between text-sm mb-2">
+            <span class="text-stone-500">Subtotal</span>
+            <span id="cartSubtotal">$0.00</span>
+          </div>
+
+          <div class="flex justify-between text-sm mb-2">
+            <span class="text-stone-500">Discount</span>
+            <span id="cartDiscount">$0.00</span>
+          </div>
+
+          <div
+            class="flex justify-between text-base font-semibold pt-3 border-t border-stone-100"
+          >
+            <span>Total</span>
+            <span id="cartTotal">$0.00</span>
+          </div>
+
+          <button
+            onclick="openCheckout()"
+            id="checkoutBtn"
+            class="mt-5 w-full bg-charcoal text-white rounded-full py-3.5 text-sm font-medium hover:bg-terracotta transition"
+          >
+            Checkout
+          </button>
+        </div>
+      </aside>
+
+      <!-- CHECKOUT MODAL -->
+      <div
+        id="checkoutModal"
+        class="modal hidden fixed inset-0 z-[80] bg-black/50 flex items-center justify-center p-4"
+      >
+        <div
+          class="modal-panel bg-white rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"
+        >
+          <div
+            class="p-6 border-b border-stone-200 flex items-center justify-between"
+          >
+            <div>
+              <h2 class="text-2xl">Checkout</h2>
+              <p class="text-xs text-stone-500 mt-1">
+                Complete your details below.
+              </p>
+            </div>
+
+            <button
+              onclick="closeCheckout()"
+              class="w-9 h-9 rounded-full bg-stone-100 flex items-center justify-center"
+            >
+              <i data-lucide="x" class="w-4"></i>
+            </button>
+          </div>
+
+          <form onsubmit="submitOrder(event)" class="p-6 space-y-4">
+            <div>
+              <label class="text-xs font-medium">Full Name</label>
+              <input
+                id="customerName"
+                required
+                class="mt-1 w-full rounded-xl border border-stone-200 px-4 py-3 text-sm outline-none focus:border-terracotta"
+                placeholder="Your name"
+              />
+            </div>
+
+            <div>
+              <label class="text-xs font-medium">Phone</label>
+              <input
+                id="customerPhone"
+                required
+                class="mt-1 w-full rounded-xl border border-stone-200 px-4 py-3 text-sm outline-none focus:border-terracotta"
+                placeholder="+855 ..."
+              />
+            </div>
+
+            <div>
+              <label class="text-xs font-medium">Delivery Address</label>
+              <textarea
+                id="customerAddress"
+                required
+                rows="3"
+                class="mt-1 w-full rounded-xl border border-stone-200 px-4 py-3 text-sm outline-none focus:border-terracotta"
+                placeholder="Your delivery address"
+              ></textarea>
+            </div>
+
+            <div class="bg-cream rounded-2xl p-4">
+              <div class="text-xs text-stone-500 mb-2">Order total</div>
+              <div id="checkoutTotal" class="text-2xl font-serif">$0.00</div>
+            </div>
+
+            <button
+              type="button"
+              onclick="payABA()"
+              class="w-full bg-aba text-white rounded-full py-3.5 text-sm font-medium hover:opacity-90 transition"
+            >
+              Pay securely with ABA PayWay
+            </button>
+
+            <button
+              type="button"
+              onclick="orderTelegram()"
+              class="w-full bg-telegram text-white rounded-full py-3.5 text-sm font-medium hover:opacity-90 transition flex items-center justify-center gap-2"
+            >
+              <i data-lucide="send" class="w-4"></i>
+              Order via Telegram
+            </button>
+
+            <p class="text-[11px] text-stone-400 text-center leading-5">
+              By placing your order, you agree to our delivery and purchase
+              terms.
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <!-- SEARCH MODAL -->
+      <div
+        id="searchModal"
+        class="modal hidden fixed inset-0 z-[90] bg-black/40 flex items-start justify-center p-4 sm:p-10"
+      >
+        <div
+          class="modal-panel bg-white rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden"
+        >
+          <div class="p-5 flex items-center gap-3 border-b border-stone-200">
+            <i data-lucide="search" class="w-5 text-stone-400"></i>
+
+            <input
+              id="searchInput"
+              oninput="searchProducts()"
+              autofocus
+              class="flex-1 outline-none text-lg"
+              placeholder="Search skincare..."
+            />
+
+            <button
+              onclick="closeSearch()"
+              class="w-9 h-9 rounded-full bg-stone-100 flex items-center justify-center"
+            >
+              <i data-lucide="x" class="w-4"></i>
+            </button>
+          </div>
+
+          <div
+            id="searchResults"
+            class="p-5 max-h-[60vh] overflow-y-auto"
+          ></div>
+        </div>
+      </div>
+
+      <!-- AUTH MODAL -->
+      <div
+        id="authModal"
+        class="modal hidden fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4"
+      >
+        <div class="modal-panel bg-white rounded-3xl w-full max-w-md p-6">
+          <div class="flex justify-between items-start mb-6">
+            <div>
+              <div
+                class="text-xs uppercase tracking-[.2em] text-terracotta mb-1"
+                id="authSubtitle"
+              >
+                Welcome to Glow & Co.
+              </div>
+              <h2 class="text-3xl" id="authTitle">Sign In</h2>
+            </div>
+            <button
+              onclick="closeAuthModal()"
+              class="w-9 h-9 rounded-full bg-stone-100 flex items-center justify-center"
+            >
+              <i data-lucide="x" class="w-4"></i>
+            </button>
+          </div>
+
+          <!-- Google Login Button -->
+          <button
+            type="button"
+            onclick="loginWithGoogle()"
+            class="w-full mb-4 py-3 px-4 border border-stone-300 rounded-full flex items-center justify-center gap-3 text-xs font-semibold hover:bg-stone-50 transition shadow-sm"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24">
+              <path
+                fill="#4285F4"
+                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+              />
+              <path
+                fill="#34A853"
+                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+              />
+              <path
+                fill="#FBBC05"
+                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+              />
+              <path
+                fill="#EA4335"
+                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+              />
+            </svg>
+            Continue with Google
+          </button>
+
+          <div class="relative flex py-2 items-center mb-4">
+            <div class="flex-grow border-t border-stone-200"></div>
+            <span
+              class="flex-shrink mx-3 text-[11px] text-stone-400 uppercase tracking-widest"
+              >OR</span
+            >
+            <div class="flex-grow border-t border-stone-200"></div>
+          </div>
+
+          <!-- Switch Tab -->
+          <div class="flex bg-cream p-1 rounded-xl mb-5 text-xs font-medium">
+            <button
+              id="tabLogin"
+              type="button"
+              onclick="switchAuthMode('login')"
+              class="flex-1 py-2 rounded-lg bg-white shadow-sm font-semibold"
+            >
+              Log In
+            </button>
+            <button
+              id="tabRegister"
+              type="button"
+              onclick="switchAuthMode('register')"
+              class="flex-1 py-2 rounded-lg text-stone-500"
+            >
+              Register
+            </button>
+          </div>
+
+          <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+            <div id="registerNameField" class="hidden">
+              <label class="text-xs font-medium">Full Name</label>
+              <input
+                id="authName"
+                type="text"
+                class="w-full rounded-xl border border-stone-200 px-4 py-3 text-sm outline-none focus:border-terracotta"
+                placeholder="Your Name"
+              />
+            </div>
+
+            <div>
+              <label class="text-xs font-medium">Email Address</label>
+              <input
+                id="authEmail"
+                type="email"
+                required
+                class="w-full rounded-xl border border-stone-200 px-4 py-3 text-sm outline-none focus:border-terracotta"
+                placeholder="name@domain.com"
+              />
+            </div>
+
+            <div>
+              <label class="text-xs font-medium">Password</label>
+              <input
+                id="authPassword"
+                type="password"
+                required
+                class="w-full rounded-xl border border-stone-200 px-4 py-3 text-sm outline-none focus:border-terracotta"
+                placeholder="••••••••"
+              />
+            </div>
+
+            <button
+              id="authSubmitBtn"
+              class="w-full bg-charcoal text-white rounded-full py-3.5 text-sm font-medium hover:bg-terracotta transition"
+            >
+              Log In
+            </button>
+          </form>
+
+          <p id="authError" class="text-xs text-red-500 mt-3 hidden"></p>
+        </div>
+      </div>
+
+      <!-- USER PROFILE / DASHBOARD MODAL -->
+      <div
+        id="userProfileModal"
+        class="modal hidden fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4"
+      >
+        <div
+          class="modal-panel bg-white rounded-3xl w-full max-w-md p-6 max-h-[90vh] overflow-y-auto"
+        >
+          <div
+            class="flex justify-between items-center pb-4 border-b border-stone-100"
+          >
+            <div class="flex items-center gap-3">
+              <div
+                class="w-12 h-12 rounded-full bg-cream flex items-center justify-center font-bold text-terracotta text-lg"
+                id="profileInitial"
+              >
+                U
+              </div>
+              <div>
+                <h3 class="text-xl font-medium" id="profileName">User</h3>
+                <p class="text-xs text-stone-500" id="profileEmail">
+                  user@email.com
+                </p>
+              </div>
+            </div>
+            <button
+              onclick="closeProfileModal()"
+              class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center"
+            >
+              <i data-lucide="x" class="w-4"></i>
+            </button>
+          </div>
+
+          <!-- Admin Panel Section -->
+          <div
+            id="adminPanelSection"
+            class="hidden my-4 p-4 bg-blush/60 rounded-2xl border border-pink-200"
+          >
+            <div
+              class="flex items-center justify-between mb-3 border-b border-pink-200/50 pb-3"
+            >
+              <div>
+                <span
+                  class="text-[10px] font-bold tracking-widest text-terracotta uppercase"
+                  >Admin Access</span
+                >
+                <h4 class="text-sm font-semibold">Live Dashboard</h4>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                onclick="
+                  openProductManager();
+                  closeProfileModal();
+                "
+                class="py-2 bg-charcoal text-white rounded-lg text-xs hover:bg-terracotta transition"
+              >
+                Manage Products
+              </button>
+              <button
+                onclick="
+                  openOrderManager();
+                  closeProfileModal();
+                "
+                class="py-2 bg-charcoal text-white rounded-lg text-xs hover:bg-terracotta transition"
+              >
+                Manage Orders
+              </button>
+              <button
+                onclick="
+                  openCustomerManager();
+                  closeProfileModal();
+                "
+                class="py-2 col-span-2 bg-white text-charcoal border border-stone-300 rounded-lg text-xs hover:bg-stone-50 transition"
+              >
+                Manage Customers & Roles
+              </button>
+            </div>
+          </div>
+
+          <!-- Customer Order History -->
+          <div class="my-4">
+            <h4
+              class="text-xs uppercase tracking-wider text-stone-400 font-semibold mb-3"
+            >
+              Recent Orders
+            </h4>
+            <div
+              id="userOrdersList"
+              class="space-y-2 text-xs text-stone-500 max-h-48 overflow-y-auto"
+            >
+              <div class="text-center py-6 text-stone-400">
+                Loading orders...
+              </div>
+            </div>
+          </div>
+
+          <button
+            onclick="handleLogout()"
+            class="w-full mt-2 py-3 rounded-full border border-stone-200 text-xs font-semibold text-red-500 hover:bg-red-50 transition"
+          >
+            Log Out
+          </button>
+        </div>
+      </div>
+
+      <!-- QUIZ -->
+      <div
+        id="quizModal"
+        class="modal hidden fixed inset-0 z-[100] bg-black/50 flex items-center justify-center p-4"
+      >
+        <div class="modal-panel bg-white rounded-3xl w-full max-w-lg p-6">
+          <div class="flex justify-between">
+            <div>
+              <div class="text-xs uppercase tracking-[.2em] text-terracotta">
+                Skin quiz
+              </div>
+              <h2 class="text-3xl mt-2">Find your ritual.</h2>
+            </div>
+
+            <button
+              onclick="closeQuiz()"
+              class="w-9 h-9 rounded-full bg-stone-100 flex items-center justify-center"
+            >
+              <i data-lucide="x" class="w-4"></i>
+            </button>
+          </div>
+
+          <div id="quizStep" class="mt-7"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN CMS BAR -->
+      <div
+        id="adminBar"
+        class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[110] floating-save"
+      >
+        <div
+          class="bg-charcoal text-white rounded-2xl shadow-2xl px-4 py-3 flex items-center gap-3"
+        >
+          <div class="hidden sm:block">
+            <div class="text-xs font-medium">Live CMS</div>
+            <div class="text-[10px] text-stone-400">
+              Changes are editable directly on the page
+            </div>
+          </div>
+
+          <button
+            onclick="openProductManager()"
+            class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs"
+          >
+            Products
+          </button>
+
+          <button
+            onclick="saveCMS()"
+            class="px-4 py-2 rounded-xl bg-terracotta text-white text-xs font-medium hover:opacity-90"
+          >
+            Save to Firebase
+          </button>
+
+          <button
+            onclick="logoutAdmin()"
+            class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs"
+          >
+            Exit
+          </button>
+        </div>
+      </div>
+
+      <!-- PRODUCT MANAGER -->
+      <div
+        id="productManagerModal"
+        class="modal hidden fixed inset-0 z-[120] bg-black/50 flex items-center justify-center p-4"
+      >
+        <div
+          class="modal-panel bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-y-auto"
+        >
+          <div
+            class="p-5 border-b border-stone-200 flex justify-between items-center sticky top-0 bg-white z-10"
+          >
+            <div>
+              <h2 class="text-2xl">Product Manager</h2>
+              <p class="text-xs text-stone-500">
+                Add, edit or remove products.
+              </p>
+            </div>
+
+            <button
+              onclick="closeProductManager()"
+              class="w-9 h-9 rounded-full bg-stone-100 flex items-center justify-center"
+            >
+              <i data-lucide="x" class="w-4"></i>
+            </button>
+          </div>
+
+          <div class="p-5">
+            <div class="flex justify-between items-center mb-5">
+              <div class="text-sm font-medium">Products</div>
+
+              <button
+                onclick="newProduct()"
+                class="px-4 py-2 rounded-full bg-charcoal text-white text-xs"
+              >
+                + Add Product
+              </button>
+            </div>
+
+            <div id="adminProductList" class="grid gap-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCT EDITOR -->
+      <div
+        id="productEditorModal"
+        class="modal hidden fixed inset-0 z-[130] bg-black/50 flex items-center justify-center p-4"
+      >
+        <div
+          class="modal-panel bg-white rounded-3xl w-full max-w-lg max-h-[90vh] overflow-y-auto"
+        >
+          <div class="p-5 border-b border-stone-200 flex justify-between">
+            <h2 id="productEditorTitle" class="text-2xl">Edit Product</h2>
+
+            <button
+              onclick="closeProductEditor()"
+              class="w-9 h-9 rounded-full bg-stone-100 flex items-center justify-center"
+            >
+              <i data-lucide="x" class="w-4"></i>
+            </button>
+          </div>
+
+          <form onsubmit="saveProduct(event)" class="p-5 space-y-4">
+            <input type="hidden" id="editProductId" />
+
+            <div>
+              <label class="text-xs font-medium">Product Name</label>
+              <input
+                id="editName"
+                required
+                class="admin-input"
+                placeholder="Radiance Serum"
+              />
+            </div>
+
+            <div>
+              <label class="text-xs font-medium">Category</label>
+              <select id="editCategory" class="admin-input">
+                <option>Cleanser</option>
+                <option>Serum</option>
+                <option>Moisturizer</option>
+                <option>Toner</option>
+                <option>Sunscreen</option>
+                <option>Sheet mask</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-medium">Price</label>
+                <input
+                  id="editPrice"
+                  type="number"
+                  step="0.01"
+                  required
+                  class="admin-input"
+                  placeholder="29.00"
+                />
+              </div>
+
+              <div>
+                <label class="text-xs font-medium">Rating</label>
+                <input
+                  id="editRating"
+                  type="number"
+                  min="0"
+                  max="5"
+                  step=".1"
+                  class="admin-input"
+                  value="5"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="text-xs font-medium">Image URL</label>
+              <input
+                id="editImage"
+                required
+                class="admin-input"
+                placeholder="https://..."
+              />
+            </div>
+
+            <div>
+              <label class="text-xs font-medium">Description</label>
+              <textarea
+                id="editDescription"
+                rows="3"
+                class="admin-input"
+                placeholder="Product description"
+              ></textarea>
+            </div>
+
+            <label class="flex items-center gap-3 text-sm">
+              <input id="editStock" type="checkbox" checked />
+              In stock
+            </label>
+
+            <button
+              class="w-full bg-charcoal text-white rounded-full py-3.5 text-sm"
+            >
+              Save Product
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div
+        id="toastContainer"
+        class="fixed bottom-5 right-5 z-[200] space-y-2"
+      ></div>
+    </div>
+
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Main App JS -->
+    <script src="script.js"></script>
+  </body>
+</html>
